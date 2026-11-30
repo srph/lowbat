@@ -269,14 +269,23 @@ impl Render for Root {
             .bg(theme::bg())
             .text_color(theme::text())
             .font_family(theme::FONT)
-            .track_focus(&self.focus)
-            .on_key_down(cx.listener(Self::key))
-            .on_mouse_down(
-                MouseButton::Left,
-                cx.listener(|this, _, window, _| this.focus.focus(window)),
-            )
             .child(self.title_bar(cx))
-            .child(list)
-            .child(self.footer(cx))
+            // Focus is tracked below the title bar only: tracking it marks every
+            // mouse-down as handled, and GPUI then refuses to start a window drag.
+            .child(
+                div()
+                    .flex_1()
+                    .min_h_0()
+                    .flex()
+                    .flex_col()
+                    .track_focus(&self.focus)
+                    .on_key_down(cx.listener(Self::key))
+                    .on_mouse_down(
+                        MouseButton::Left,
+                        cx.listener(|this, _, window, _| this.focus.focus(window)),
+                    )
+                    .child(list)
+                    .child(self.footer(cx)),
+            )
     }
 }
