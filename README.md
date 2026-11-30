@@ -1,6 +1,8 @@
 # Lowbat
 
-Battery levels for your wireless mouse, keyboard and headset on Windows 11. A small widget sits next to the system tray and shows an icon and a percentage for each device you pin.
+Battery level widget on Windows 11. Built with [GPUI](https://gpui.rs) and [Rainmeter](https://www.rainmeter.net).
+
+A small widget sits next to the system tray and shows an icon and a percentage for each wireless mouse, keyboard or headset you pin.
 
 <img src="docs/window.png" width="360" alt="The Lowbat window listing two devices">
 
