@@ -89,6 +89,15 @@ impl Device {
             _ => "",
         }
     }
+
+    /// The icon of the maker's logo, if it has one.
+    pub fn logo(&self) -> Option<&'static str> {
+        match self.id.split(':').next() {
+            Some("razer") => Some("razer"),
+            Some("steelseries") => Some("steelseries"),
+            _ => None,
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, Clone, Debug, Default, PartialEq)]

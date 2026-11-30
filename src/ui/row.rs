@@ -87,10 +87,7 @@ impl Row {
             (_, _, true) => "Low",
             _ => "Connected",
         };
-        let status = match device.brand() {
-            "" => state.to_string(),
-            brand => format!("{brand} \u{00B7} {state}"),
-        };
+        let brand = device.brand();
 
         let id = device.id.clone();
         div()
@@ -147,11 +144,15 @@ impl Row {
                                     .mt(px(1.0))
                                     .flex()
                                     .items_center()
-                                    .gap(px(3.0))
+                                    .gap(px(4.0))
                                     .text_size(px(12.0))
                                     .text_color(theme::dim())
+                                    .when_some(device.logo(), |d, logo| d.child(icon(logo, 12.0, theme::dim())))
+                                    .when(!brand.is_empty(), |d| {
+                                        d.child(div().flex_none().child(format!("{brand} \u{00B7}")))
+                                    })
                                     .when(device.charging, |d| d.child(icon("bolt", 11.0, theme::accent())))
-                                    .child(div().truncate().child(status)),
+                                    .child(div().truncate().child(state)),
                             ),
                     )
                     .child(percent(device.level.map(|_| (level * 100.0).round() as u32))),
