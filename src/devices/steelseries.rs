@@ -67,7 +67,7 @@ fn nova_pro(reply: &[u8]) -> Option<Status> {
     if reply.len() < 16 || reply[..2] != [0x06, 0xB0] {
         return None;
     }
-    let level = (reply[15] != 0x01).then(|| reply[6].min(8) * 100 / 8);
+    let level = (reply[15] != 0x01).then(|| (reply[6].min(8) as u16 * 100 / 8) as u8);
     Some(Status {
         level,
         charging: reply[15] == 0x02,
